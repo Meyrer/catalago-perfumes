@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import Link from 'next/link';
 import { CalendarDays, ChevronLeft, ChevronRight, Eye, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import { createDespesaAction, deleteDespesaAction, updateFinanceEntryAction } from '../../actions';
 import { financePeriods, movementTypes, type FinanceFilter, type FinanceOverview, type Movement } from '@/lib/finance-overview';
@@ -106,6 +107,7 @@ export default function FinanceiroView({ data, onOpenSource }: { data: ERPData; 
   return (
     <div className="space-y-5 text-brand-deep">
       <div className="flex flex-wrap gap-2 sm:justify-end">
+        <Link href="/admin/contas-a-receber" className={button}>Relatório de contas a receber</Link>
         <button type="button" className={primaryButton} onClick={() => { setFeedback(''); setEditor({ type: 'RECEITA_EXTRA' }); }}><Plus size={16} /> Registrar entrada</button>
         <button type="button" className={button} onClick={() => { setFeedback(''); setEditor({ type: 'DESPESA' }); }}><Plus size={16} /> Registrar despesa</button>
       </div>

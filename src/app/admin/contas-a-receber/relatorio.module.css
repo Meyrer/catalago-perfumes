@@ -1,0 +1,38 @@
+.report { max-width: 1150px; margin: 0 auto; padding: 24px; color: #30231d; background: #fff; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 24px; }
+.toolbar a, .print { border: 1px solid #dfd5cd; border-radius: 8px; padding: 10px 14px; font-size: 14px; }
+.print { background: #43291f; color: #fff; cursor: pointer; }
+.toolbar p { width: 100%; font-size: 13px; color: #665b54; }
+.header { margin-bottom: 20px; }
+.header h1 { font-size: 26px; font-weight: 700; margin: 4px 0 8px; }
+.header p { font-size: 13px; margin-top: 4px; }
+.summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
+.summary div { padding: 12px; border: 1px solid #dfd5cd; border-radius: 8px; }
+.summary dt { font-size: 12px; }
+.summary dd { margin-top: 4px; font-size: 20px; font-weight: 700; }
+.tableWrapper { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.table th, .table td { padding: 10px 8px; border-bottom: 1px solid #dfd5cd; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.table th { background: #f4efea; font-weight: 700; }
+.table small { display: block; margin-top: 3px; color: #665b54; }
+.table .number { text-align: right; white-space: nowrap; }
+.table tfoot { font-weight: 700; }
+@media (max-width: 640px) {
+  .report { padding: 16px; }
+  .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .table { min-width: 740px; }
+}
+@media print {
+  @page { size: A4 landscape; margin: 12mm; }
+  .report { max-width: none; padding: 0; color: #000; }
+  .toolbar { display: none; }
+  .summary { grid-template-columns: repeat(4, minmax(0, 1fr)); break-inside: avoid; }
+  .summary dd { font-size: 17px; }
+  .tableWrapper { overflow: visible; }
+  .table { min-width: 0; font-size: 10px; }
+  .table th, .table td { padding: 7px 6px; }
+  .table thead { display: table-header-group; }
+  .table tfoot { display: table-row-group; }
+  .table tr { break-inside: avoid; }
+  .header { break-after: avoid; }
+}
