@@ -1,20 +1,9 @@
 "use client";
 
 import { useState, useMemo, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import type { AdminEncomenda, ERPData } from './types';
 import DashboardView from './views/DashboardView';
-import ProdutosView from './views/ProdutosView';
-import EstoqueView from './views/EstoqueView';
-import VendasView from './views/VendasView';
-import EncomendasView from './views/EncomendasView';
-import ComprasView from './views/ComprasView';
-import ClientesView from './views/ClientesView';
-import FornecedoresView from './views/FornecedoresView';
-import FinanceiroView from './views/FinanceiroView';
-import RelatoriosView from './views/RelatoriosView';
-import { CategoriasView } from './views/CategoriasView';
-import { BannersView } from './views/BannersView';
-import { ConfiguracoesView } from './views/ConfiguracoesView';
 
 import {
   LayoutDashboard,
@@ -44,6 +33,23 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { logoutAdminAction } from '../actions';
+
+function LoadingAdminView() {
+  return <p role="status" className="rounded-xl border border-brand-line bg-brand-card p-5 text-brand-muted">Carregando seção…</p>;
+}
+
+const ProdutosView = dynamic(() => import('./views/ProdutosView'), { loading: LoadingAdminView });
+const EstoqueView = dynamic(() => import('./views/EstoqueView'), { loading: LoadingAdminView });
+const VendasView = dynamic(() => import('./views/VendasView'), { loading: LoadingAdminView });
+const EncomendasView = dynamic(() => import('./views/EncomendasView'), { loading: LoadingAdminView });
+const ComprasView = dynamic(() => import('./views/ComprasView'), { loading: LoadingAdminView });
+const ClientesView = dynamic(() => import('./views/ClientesView'), { loading: LoadingAdminView });
+const FornecedoresView = dynamic(() => import('./views/FornecedoresView'), { loading: LoadingAdminView });
+const FinanceiroView = dynamic(() => import('./views/FinanceiroView'), { loading: LoadingAdminView });
+const RelatoriosView = dynamic(() => import('./views/RelatoriosView'), { loading: LoadingAdminView });
+const CategoriasView = dynamic(() => import('./views/CategoriasView').then(module => module.CategoriasView), { loading: LoadingAdminView });
+const BannersView = dynamic(() => import('./views/BannersView').then(module => module.BannersView), { loading: LoadingAdminView });
+const ConfiguracoesView = dynamic(() => import('./views/ConfiguracoesView').then(module => module.ConfiguracoesView), { loading: LoadingAdminView });
 
 interface AdminClientProps {
   data: ERPData;
