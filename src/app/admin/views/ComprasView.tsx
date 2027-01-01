@@ -50,6 +50,12 @@ export default function ComprasView({ data, initialSearch = '' }: Props) {
   // Modal Nova Compra
   const [isNewOpen, setIsNewOpen] = useState(false);
   const [viewingCompra, setViewingCompra] = useState<AdminCompra | null>(null);
+  const [itemSearch, setItemSearch] = useState('');
+  const itemQuery = itemSearch.trim().toLowerCase();
+  const visibleItems = viewingCompra?.itens.filter(({ produto }) =>
+    !itemQuery || produto?.nome.toLowerCase().includes(itemQuery) ||
+    produto?.descricao.toLowerCase().includes(itemQuery)
+  ) ?? [];
   const [fornecedorId, setFornecedorId] = useState('');
   const [moeda, setMoeda] = useState<'BRL' | 'USD' | 'EUR'>('USD');
   const [cotacao, setCotacao] = useState<number>(5.75);
@@ -194,6 +200,7 @@ export default function ComprasView({ data, initialSearch = '' }: Props) {
     setCashError('');
     setObservacaoDetalhes(compra.observacoes ?? '');
     setNoteFeedback(null);
+    setItemSearch('');
     setViewingCompra(compra);
   };
 
@@ -738,9 +745,23 @@ export default function ComprasView({ data, initialSearch = '' }: Props) {
 
               <div>
                 <span className="text-xs font-semibold text-brand-muted block mb-2">Itens do lote · {viewingCompra.itens.length} modelos · {viewingCompra.itens.reduce((total, item) => total + item.quantidade, 0)} unidades</span>
+                <div className="relative mb-2">
+                  <Search aria-hidden="true" size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted" />
+                  <input
+                    type="search"
+                    aria-label="Pesquisar itens do lote"
+                    placeholder="Buscar por nome ou descrição do produto..."
+                    value={itemSearch}
+                    onChange={event => setItemSearch(event.target.value)}
+                    className="w-full rounded-lg border border-brand-line bg-brand-card py-2 pl-10 pr-3 text-sm text-brand-chocolate outline-none focus:border-brand-caramel"
+                  />
+                </div>
                 <div className="max-h-[42vh] overflow-y-auto divide-y divide-brand-nude border border-brand-line rounded-xl bg-brand-card">
-                  {viewingCompra.itens.map((it, idx) => (
-                    <div key={idx} className="p-3 flex items-center justify-between gap-4">
+                  {visibleItems.length === 0 && (
+                    <p className="p-3 text-center text-brand-muted">Nenhum item encontrado.</p>
+                  )}
+                  {visibleItems.map(it => (
+                    <div key={it.id} className="p-3 flex items-center justify-between gap-4">
                       <div className="min-w-0 leading-relaxed">
                         <span className="font-bold text-brand-chocolate">{it.produto?.nome}</span>
                         <span className="text-[11px] text-brand-muted ml-1">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from 'react';
+import { useId, type ReactNode } from 'react';
 
 const monthFormatter = new Intl.DateTimeFormat('en-US', {
   year: 'numeric', month: '2-digit', timeZone: 'America/Sao_Paulo',
@@ -24,7 +24,11 @@ export function isInMonth(value: Date | string, month: string): boolean {
   return !month || getMonthKey(value) === month;
 }
 
-export default function MonthFilter({ value, onChange }: { value: string; onChange: (month: string) => void }) {
+export default function MonthFilter({ value, onChange, children }: {
+  value: string;
+  onChange: (month: string) => void;
+  children?: ReactNode;
+}) {
   const id = useId();
   return (
     <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-brand-line bg-brand-card p-4 text-xs text-brand-chocolate">
@@ -38,6 +42,7 @@ export default function MonthFilter({ value, onChange }: { value: string; onChan
       />
       <button type="button" onClick={() => onChange(getMonthKey())} className="rounded-lg border border-brand-line px-3 py-2 font-semibold hover:bg-brand-cream cursor-pointer">Mês atual</button>
       <button type="button" onClick={() => onChange('')} className="rounded-lg border border-brand-line px-3 py-2 font-semibold hover:bg-brand-cream cursor-pointer">Todos os meses</button>
+      {children}
     </div>
   );
 }
